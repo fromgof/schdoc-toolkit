@@ -1,0 +1,14 @@
+{
+  "schema": "schdoc-toolkit/simulation-assertions/v1",
+  "description": "Ideal 1 kOhm / 1 uF RC response; expected 1-exp(-1) at one time constant and 1-exp(-5) after five.",
+  "measurements": {
+    "vout_1tau": {
+      "min": 0.630,
+      "max": 0.634
+    },
+    "vout_final": {
+      "min": 0.992,
+      "max": 0.995
+    }
+  }
+}

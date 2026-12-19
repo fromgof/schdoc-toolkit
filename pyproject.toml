@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schdoc-toolkit"
+version = "0.2.0"
+description = "Verified Altium SchDoc reading, connection contracts, ngspice checks, rendering and guarded schematic editing."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "src/schdoc_toolkit/vendor/altium_mcp/LICENSE"]
+authors = [{name = "schdoc-toolkit contributors"}]
+dependencies = [
+  "altium-monkey==2026.8.11.post1",
+  "olefile==0.47",
+  "Pillow>=10,<13",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller==6.22.3"]
+
+[project.scripts]
+schdoc-toolkit = "schdoc_toolkit.cli:main"
+ad-schematic-reader = "ad_schematic_reader.cli:main"
+ad-schematic-reader-runtime = "ad_schematic_reader.runtime.__main__:main"
+
+[project.urls]
+Source = "https://github.com/fromgof/schdoc-toolkit"
+Issues = "https://github.com/fromgof/schdoc-toolkit/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ad_schematic_reader = ["runtime/schemas/v1/*.json"]
+"schdoc_toolkit.vendor.altium_mcp" = ["LICENSE", "AltiumScript/**/*"]

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pas text working-tree-encoding=ISO-8859-1 eol=crlf
+*.PrjScr text working-tree-encoding=ISO-8859-1 eol=crlf
+*.png binary
+*.SchDoc binary
+*.SchLib binary
+*.exe binary

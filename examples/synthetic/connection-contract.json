@@ -1,0 +1,72 @@
+{
+  "schema": "schdoc-toolkit/connection-contract/v1",
+  "description": "Fabricated data for validator demonstration only; not a real circuit or parser result.",
+  "snapshots": {
+    "logic": "snapshot"
+  },
+  "connections": [
+    {
+      "name": "sense_input",
+      "net": "SENSE",
+      "pins": [
+        {
+          "sheet": "logic",
+          "designator": "R1",
+          "pin": "2"
+        },
+        {
+          "sheet": "logic",
+          "designator": "U1",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "name": "fault_output",
+      "net": "FAULT",
+      "pins": [
+        {
+          "sheet": "logic",
+          "designator": "U1",
+          "pin": "4"
+        },
+        {
+          "sheet": "logic",
+          "designator": "R2",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "name": "supply",
+      "net": "VCC",
+      "pins": [
+        {
+          "sheet": "logic",
+          "designator": "R1",
+          "pin": "1"
+        },
+        {
+          "sheet": "logic",
+          "designator": "U1",
+          "pin": "2"
+        }
+      ]
+    }
+  ],
+  "expected_values": [
+    {
+      "sheet": "logic",
+      "designator": "R1",
+      "value": "1k"
+    }
+  ],
+  "fail_on_unconnected": true,
+  "allowed_unconnected": [
+    {
+      "sheet": "logic",
+      "designator": "U1",
+      "pin": "3"
+    }
+  ]
+}

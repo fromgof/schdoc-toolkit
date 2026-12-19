@@ -1,0 +1,28 @@
+{
+  "description": "Template only. Replace the library path and symbol names with your own reviewed .SchLib entries.",
+  "parts": [
+    {
+      "designator": "R1",
+      "symbol_library": "C:/path/to/your-reviewed-library.SchLib",
+      "symbol": "Resistor",
+      "x": 2000,
+      "y": 2000,
+      "comment": "1k"
+    },
+    {
+      "designator": "U1",
+      "symbol_library": "C:/path/to/your-reviewed-library.SchLib",
+      "symbol": "Comparator",
+      "x": 4000,
+      "y": 2000,
+      "comment": "Comparator"
+    }
+  ],
+  "notes": [
+    {
+      "x": 2000,
+      "y": 3000,
+      "text": "SYNTHETIC TEMPLATE - review pins before wiring"
+    }
+  ]
+}

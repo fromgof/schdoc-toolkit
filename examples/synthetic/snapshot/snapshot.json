@@ -1,0 +1,113 @@
+{
+  "annotations": [],
+  "backend": {
+    "name": "synthetic-test-double",
+    "version": "1"
+  },
+  "components": [
+    {
+      "designator": "R1",
+      "pins": [
+        {
+          "connection_state": "connected",
+          "name": "1",
+          "net_id": "net-vcc",
+          "net_name": "VCC",
+          "number": "1"
+        },
+        {
+          "connection_state": "connected",
+          "name": "2",
+          "net_id": "net-sense",
+          "net_name": "SENSE",
+          "number": "2"
+        }
+      ],
+      "value": "1k"
+    },
+    {
+      "designator": "R2",
+      "pins": [
+        {
+          "connection_state": "connected",
+          "name": "1",
+          "net_id": "net-fault",
+          "net_name": "FAULT",
+          "number": "1"
+        },
+        {
+          "connection_state": "connected",
+          "name": "2",
+          "net_id": "net-gnd",
+          "net_name": "GND",
+          "number": "2"
+        }
+      ],
+      "value": "10k"
+    },
+    {
+      "designator": "U1",
+      "pins": [
+        {
+          "connection_state": "connected",
+          "name": "IN",
+          "net_id": "net-sense",
+          "net_name": "SENSE",
+          "number": "1"
+        },
+        {
+          "connection_state": "connected",
+          "name": "VCC",
+          "net_id": "net-vcc",
+          "net_name": "VCC",
+          "number": "2"
+        },
+        {
+          "connection_state": "unconnected",
+          "name": "NC",
+          "net_id": null,
+          "net_name": null,
+          "number": "3"
+        },
+        {
+          "connection_state": "connected",
+          "name": "OUT",
+          "net_id": "net-fault",
+          "net_name": "FAULT",
+          "number": "4"
+        }
+      ],
+      "value": "SYNTHETIC COMPARATOR"
+    }
+  ],
+  "counts": {
+    "components": 3
+  },
+  "diagnostics": [],
+  "input": {
+    "source_root": "examples/synthetic",
+    "source_sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+  },
+  "nets": [],
+  "schema": "ad-schematic-reader/snapshot/v2",
+  "sheets": [
+    {
+      "file": "synthetic.txt",
+      "name": "SYNTHETIC"
+    }
+  ],
+  "snapshot_id": "synthetic-contract-example",
+  "source_files": [
+    {
+      "exists": true,
+      "relative_path": "source.txt",
+      "sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+    }
+  ],
+  "status": "pass",
+  "verification": {
+    "blocking_diagnostic_codes": [],
+    "confirmed": true,
+    "state": "pass"
+  }
+}

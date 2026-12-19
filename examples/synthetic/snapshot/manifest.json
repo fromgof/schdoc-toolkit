@@ -1,0 +1,25 @@
+{
+  "backend": {
+    "name": "synthetic-test-double",
+    "version": "1"
+  },
+  "counts": {
+    "components": 3
+  },
+  "input": {
+    "source_root": "examples/synthetic",
+    "source_sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+  },
+  "schema": "ad-schematic-reader/manifest/v1",
+  "snapshot_file": "snapshot.json",
+  "snapshot_id": "synthetic-contract-example",
+  "snapshot_sha256": "46067466d132dc374225cd99036d58712e524bb7f64464867e4ef017734c0b5c",
+  "source_files": [
+    {
+      "exists": true,
+      "relative_path": "source.txt",
+      "sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+    }
+  ],
+  "status": "pass"
+}

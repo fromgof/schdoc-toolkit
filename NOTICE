@@ -1,0 +1,53 @@
+schdoc-toolkit
+Copyright (C) 2026 schdoc-toolkit contributors
+
+This distribution combines original work with separately licensed components.
+The repository as a whole is distributed under GNU GPL version 3 only.
+See LICENSE. This notice is not legal advice and does not replace any license.
+
+1. AD Schematic Reader, enhanced version
+   Locations: src/ad_schematic_reader, tests/reader,
+              skills/ad-schematic-reader, docs/reader-upstream*.
+   Enhanced-version author identified by its source documentation: Chsier.
+   Upstream: https://github.com/Tansuo2021/ADtoKeil
+   Upstream maintainer: Tansuo2021.
+   License: GNU GPL version 3. The upstream LICENSE was verified through the
+   upstream repository. The enhanced source documentation explicitly applies
+   GPLv3 to its own and derived code.
+   Integration changes (2026-12-20): packaged in schdoc-toolkit, source-only
+   distribution, project integration fixtures excluded, CLI skill instructions
+   adapted to the installed Python entry point. Original version 0.2.0 retained.
+
+2. Altium MCP
+   Upstream: https://github.com/coffeenmusic/altium-mcp
+   Copyright (c) 2025 Siddharth Ahuja.
+   License: MIT; see src/schdoc_toolkit/vendor/altium_mcp/LICENSE.
+   Locations: the selected files under src/schdoc_toolkit/vendor/altium_mcp,
+              tests/vendor, docs/schematic-conventions.md.
+   The local source snapshot did not include Git commit metadata, so no commit
+   identifier is claimed. Integration changes (2026-12-20): selected schematic
+   modules only, Python relative imports, restored the upstream public exchange
+   path in DelphiScript sources, and adapted tests to the package location.
+   The guarded synchronous CLI wrapper in src/schdoc_toolkit/altium_bridge.py
+   is new integration code, not an upstream Altium MCP release.
+
+3. draw-clear-schematics
+   Location: skills/draw-clear-schematics.
+   Developed during this toolkit's schematic verification work and distributed
+   under the repository GPLv3 terms. Third-party rendering backends mentioned
+   by the skill remain external dependencies under their own licenses.
+
+External dependencies, not bundled as binaries or vendored packages here:
+- altium-monkey 2026.8.11.post1: AGPL-3.0-or-later. Source and license:
+  https://github.com/wavenumber-eng/altium_monkey . If you distribute a runtime
+  containing it or offer its functionality over a network, review and comply
+  with the corresponding source-availability and network-interaction terms.
+- olefile 0.47: BSD license with upstream PIL notice; see
+  skills/ad-schematic-reader/references/olefile-LICENSE.txt.
+- Pillow, ngspice, SchemDraw and other optional tools retain their own licenses.
+  Consult the exact installed versions and distributions.
+
+Altium Designer is a product of Altium Limited. This is an independent,
+unaffiliated integration and is not endorsed by Altium. No Altium software,
+ proprietary component library, customer schematic or vendor datasheet is
+included.

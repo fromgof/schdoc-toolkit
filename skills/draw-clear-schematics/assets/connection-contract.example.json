@@ -1,0 +1,47 @@
+{
+  "schema": "draw-clear-schematics/connectivity-v1",
+  "ports": [
+    {
+      "name": "VIN",
+      "direction": "input",
+      "net": "VIN"
+    },
+    {
+      "name": "VOUT",
+      "direction": "output",
+      "net": "VOUT"
+    }
+  ],
+  "connections": [
+    {
+      "instance": "V1",
+      "pin": "+",
+      "net": "VIN"
+    },
+    {
+      "instance": "V1",
+      "pin": "-",
+      "net": "GND"
+    },
+    {
+      "instance": "R1",
+      "pin": "1",
+      "net": "VIN"
+    },
+    {
+      "instance": "R1",
+      "pin": "2",
+      "net": "VOUT"
+    },
+    {
+      "instance": "C1",
+      "pin": "1",
+      "net": "VOUT"
+    },
+    {
+      "instance": "C1",
+      "pin": "2",
+      "net": "GND"
+    }
+  ]
+}

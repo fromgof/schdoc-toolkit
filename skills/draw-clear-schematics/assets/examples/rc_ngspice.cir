@@ -1,0 +1,14 @@
+Minimal RC transient and measurement example for ngspice
+V1 IN 0 PULSE(0 1 0 1u 1u 1 2)
+R1 IN OUT 1k
+C1 OUT 0 1u
+
+.control
+set filetype=ascii
+tran 10u 5m 0 10u
+meas tran vout_1tau FIND v(OUT) AT=1m
+meas tran vout_final FIND v(OUT) AT=5m
+wrdata rc_ngspice.dat v(IN) v(OUT)
+quit
+.endc
+.end

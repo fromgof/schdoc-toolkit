@@ -1,0 +1,16 @@
+{
+  "description": "Template only. Use a disposable copy and replace the sheet path, designators and pin names with verified data.",
+  "sheet_path": "C:/path/to/review-copy.SchDoc",
+  "unit": "mil",
+  "operations": [
+    {
+      "op": "add_wire",
+      "points": ["R1.2", "U1.IN"]
+    },
+    {
+      "op": "add_net_label",
+      "at": "R1.2",
+      "text": "SENSE"
+    }
+  ]
+}

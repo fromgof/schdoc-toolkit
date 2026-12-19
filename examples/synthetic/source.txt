@@ -1,0 +1,2 @@
+This is a synthetic source token for hash/freshness tests only.
+It is not an Altium schematic and was not produced by a parser.
