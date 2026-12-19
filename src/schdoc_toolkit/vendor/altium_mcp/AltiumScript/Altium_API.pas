@@ -17,7 +17,7 @@ var
 {..............................................................................}
 { Initialize file paths using a fixed exchange directory.                      }
 { Both the Python MCP server and this script independently resolve to          }
-{ C:\Users\Public\altium_mcp\ — avoiding fragile script-project-path          }
+{ C:\Users\Public\altium_mcp\ â avoiding fragile script-project-path          }
 { resolution that breaks when Altium caches stale script projects.             }
 {..............................................................................}
 procedure InitializeFilePaths();

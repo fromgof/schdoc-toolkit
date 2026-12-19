@@ -73,7 +73,7 @@ begin
     (of which we are a part).  Once we find this, we want to record the
     path to the script project directory.
     If multiple projects match (e.g. stale copies cached by Altium), prefer
-    the one whose ROOT_DIR contains request.json — since the MCP server
+    the one whose ROOT_DIR contains request.json â since the MCP server
     writes request.json before launching, only the active copy will have it. }
   scriptsPath:='';
   for i:=0 to projectCount-1 do
@@ -91,7 +91,7 @@ begin
       rootDir := ExtractFilePath(ExtractFilePath(candidatePath));
       if FileExists(rootDir + 'request.json') then
       begin
-        { Found the active copy — use it immediately }
+        { Found the active copy â use it immediately }
         result := candidatePath;
         exit;
       end;
