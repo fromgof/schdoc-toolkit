@@ -1,0 +1,66 @@
+name: Import verified source snapshot
+
+on:
+  push:
+    branches: [main]
+    paths: [source-payload.b64]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schdoc-toolkit-source-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract the uploaded archive
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          import hashlib
+          import lzma
+          import tarfile
+
+          encoded = Path('source-payload.b64').read_bytes()
+          assert hashlib.sha256(encoded).hexdigest() == '96a4f65b6af4cdef8fe031bb4cd20c22d7568e21ac11e426c25b416e35cfe21e'
+          archive = lzma.decompress(base64.b64decode(encoded))
+          assert len(archive) == 1617920
+          assert hashlib.sha256(archive).hexdigest() == 'fafcaac7b18fcfebf29ba6f7a4147174b72b7d899a0b9627c8762383499da789'
+          Path('source-import.tar').write_bytes(archive)
+          with tarfile.open('source-import.tar') as bundle:
+              members = bundle.getmembers()
+              assert len([item for item in members if item.isfile()]) == 107
+              assert all(item.isfile() or item.isdir() for item in members)
+              bundle.extractall('source-import-tree', filter='data')
+          PY
+          cp -a source-import-tree/. .
+          rm -rf source-import-tree source-import.tar
+          rm -f source-payload.b64 scripts/import_payload.sh
+          rm -rf .github/import
+          rm -f .github/workflows/import-source.yml
+      - name: Stage exactly the reviewed source tree
+        shell: bash
+        run: |
+          mv .gitattributes "$RUNNER_TEMP/import-source.gitattributes"
+          git add -A
+          mv "$RUNNER_TEMP/import-source.gitattributes" .gitattributes
+          git add .gitattributes
+          test "$(git ls-files | wc -l)" -eq 107
+          test ! -e source-payload.b64
+          test ! -e .github/workflows/import-source.yml
+          test ! -e scripts/import_payload.sh
+          test ! -e .github/import
+      - name: Commit the verified source tree
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import verified schdoc-toolkit source snapshot'
+          git push origin HEAD:main
