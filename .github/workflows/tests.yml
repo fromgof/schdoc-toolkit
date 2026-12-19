@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install package
+        run: python -m pip install .
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Validate synthetic contract
+        run: schdoc-toolkit validate examples\synthetic\connection-contract.json
+      - name: Screen release contents
+        run: python tools/check_release.py
