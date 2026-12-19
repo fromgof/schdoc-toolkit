@@ -8,17 +8,17 @@
   },
   "input": {
     "source_root": "examples/synthetic",
-    "source_sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+    "source_sha256": "cce88e1d75e7aee981c2fd037b7b07c65f7cde95d82a2f28ee75a33c106a4eb9"
   },
   "schema": "ad-schematic-reader/manifest/v1",
   "snapshot_file": "snapshot.json",
   "snapshot_id": "synthetic-contract-example",
-  "snapshot_sha256": "46067466d132dc374225cd99036d58712e524bb7f64464867e4ef017734c0b5c",
+  "snapshot_sha256": "3cbbaaa921c086b464fd4248e2ecd2dc8dcc0a8f56345d0f74056714a830aebb",
   "source_files": [
     {
       "exists": true,
       "relative_path": "source.txt",
-      "sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+      "sha256": "cce88e1d75e7aee981c2fd037b7b07c65f7cde95d82a2f28ee75a33c106a4eb9"
     }
   ],
   "status": "pass"

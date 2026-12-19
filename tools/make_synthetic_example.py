@@ -10,7 +10,7 @@ root.mkdir(parents=True, exist_ok=True)
 source = root / "source.txt"
 source.write_text(
     "This is a synthetic source token for hash/freshness tests only.\n"
-    "It is not an Altium schematic and was not produced by a parser.\n", encoding="utf-8")
+    "It is not an Altium schematic and was not produced by a parser.\n", encoding="utf-8", newline="\n")
 components = [
     {"designator": "R1", "value": "1k", "pins": [
         {"number": "1", "name": "1", "net_name": "VCC", "net_id": "net-vcc", "connection_state": "connected"},
@@ -53,5 +53,7 @@ contract = {
     "fail_on_unconnected": True,
     "allowed_unconnected": [{"sheet": "logic", "designator": "U1", "pin": "3"}],
 }
-(root / "connection-contract.json").write_text(json.dumps(contract, indent=2) + "\n", encoding="utf-8")
+(root / "connection-contract.json").write_text(
+    json.dumps(contract, indent=2) + "\n", encoding="utf-8", newline="\n"
+)
 print(root / "connection-contract.json")

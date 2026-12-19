@@ -86,7 +86,7 @@
   "diagnostics": [],
   "input": {
     "source_root": "examples/synthetic",
-    "source_sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+    "source_sha256": "cce88e1d75e7aee981c2fd037b7b07c65f7cde95d82a2f28ee75a33c106a4eb9"
   },
   "nets": [],
   "schema": "ad-schematic-reader/snapshot/v2",
@@ -101,7 +101,7 @@
     {
       "exists": true,
       "relative_path": "source.txt",
-      "sha256": "4fcc121c85efe846596f340b2ef859794059aeea8c1732ca31f8779f894a5253"
+      "sha256": "cce88e1d75e7aee981c2fd037b7b07c65f7cde95d82a2f28ee75a33c106a4eb9"
     }
   ],
   "status": "pass",
