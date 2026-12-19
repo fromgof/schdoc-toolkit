@@ -23,7 +23,7 @@ htmlcov/
 simulation-output/
 review-output/
 backups/
-runtime/
+/runtime/
 tools/python_deps/
 *.exe
 *.dll

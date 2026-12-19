@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ad-schematic-reader/response/v1",
+  "title": "AD Schematic Reader Response",
+  "type": "object",
+  "required": [
+    "api_version",
+    "status",
+    "ok",
+    "read_only",
+    "data",
+    "diagnostics",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": "v1"
+    },
+    "status": {
+      "enum": ["pass", "partial", "fail"]
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "read_only": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message", "severity"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "severity": {"enum": ["warning", "error"]},
+          "path": {"type": "string"},
+          "details": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "action",
+        "runtime_version",
+        "runtime_mode",
+        "parser_backend"
+      ],
+      "properties": {
+        "request_id": {"type": "string"},
+        "action": {"type": "string"},
+        "runtime_version": {"type": "string"},
+        "runtime_mode": {"enum": ["python", "packaged"]},
+        "parser_backend": {
+          "type": "object",
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"const": "altium-monkey"},
+            "version": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
+        "source_sha256": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

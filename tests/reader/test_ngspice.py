@@ -84,7 +84,10 @@ class NgspiceTests(unittest.TestCase):
             {sha256_file(model), sha256_file(nested)},
         )
         self.assertEqual(data["command"][1:3], ["-b", "-o"])
-        self.assertEqual(process.call_args_list[1].kwargs["cwd"], str(self.root))
+        self.assertEqual(
+            Path(process.call_args_list[1].kwargs["cwd"]),
+            self.root.resolve(),
+        )
         report = Path(data["artifacts"]["report"])
         self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["status"], "pass")
         self.assertIn("Operating point", Path(data["artifacts"]["log"]).read_text(encoding="utf-8"))

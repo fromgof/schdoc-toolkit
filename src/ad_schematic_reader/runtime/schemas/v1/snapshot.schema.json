@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ad-schematic-reader/snapshot/v2",
+  "title": "AD Schematic Reader Snapshot",
+  "type": "object",
+  "required": [
+    "schema",
+    "snapshot_id",
+    "status",
+    "verification",
+    "input",
+    "backend",
+    "source_files",
+    "sheets",
+    "components",
+    "nets",
+    "annotations",
+    "counts",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema": {"const": "ad-schematic-reader/snapshot/v2"},
+    "snapshot_id": {"type": "string"},
+    "status": {"enum": ["pass", "partial"]},
+    "verification": {
+      "type": "object",
+      "required": ["state", "confirmed", "blocking_diagnostic_codes"]
+    },
+    "input": {"type": "object"},
+    "backend": {"type": "object"},
+    "source_files": {"type": "array"},
+    "sheets": {"type": "array"},
+    "components": {"type": "array"},
+    "nets": {"type": "array"},
+    "annotations": {"type": "array"},
+    "counts": {"type": "object"},
+    "diagnostics": {"type": "array"}
+  },
+  "additionalProperties": false
+}
